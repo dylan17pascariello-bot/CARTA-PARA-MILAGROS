@@ -1,0 +1,939 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: auto;
+    font-family: Georgia, serif;
+    background: #02020c;
+    color: white;
+}
+
+#space {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(90, 40, 150, 0.25), transparent 25%),
+        radial-gradient(circle at 80% 70%, rgba(20, 80, 160, 0.25), transparent 25%),
+        #02020c;
+}
+
+/* ESTRELLAS */
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.3;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* PLANETAS */
+
+.planet {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.8;
+}
+
+.planet.one {
+    width: 70px;
+    height: 70px;
+    top: 12%;
+    left: 8%;
+    background: radial-gradient(circle at 30% 30%, #d6b36a, #5b351d);
+    box-shadow: 0 0 30px rgba(210, 160, 80, 0.5);
+}
+
+.planet.two {
+    width: 110px;
+    height: 110px;
+    bottom: 10%;
+    right: 5%;
+    background: radial-gradient(circle at 30% 30%, #6a8cff, #17134d);
+    box-shadow: 0 0 35px rgba(80, 100, 255, 0.5);
+}
+
+/* TEXTO */
+
+#message {
+    position: absolute;
+    top: 22%;
+    width: 100%;
+
+    text-align: center;
+
+    font-family: Georgia, serif;
+    font-size: 21px;
+
+    letter-spacing: 2px;
+
+    color: rgba(255, 255, 255, 0.95);
+
+    text-shadow:
+        0 0 8px rgba(255,255,255,0.8),
+        0 0 20px rgba(180,220,255,0.5);
+
+    animation: messageGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes messageGlow {
+    from {
+        opacity: 0.65;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* FLOR */
+
+#flower {
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 100px;
+    cursor: pointer;
+    user-select: none;
+    filter: drop-shadow(0 0 20px white);
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(-15px);
+    }
+}
+
+/* ZOOM */
+
+.zoom {
+    animation: spaceZoom 3s forwards;
+}
+
+@keyframes spaceZoom {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(12);
+        opacity: 0;
+    }
+}
+/* =========================
+   CARTA
+========================= */
+
+#letter {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 85%;
+    max-width: 420px;
+    opacity: 0;
+    transition: transform 1.2s ease, opacity 1.2s ease;
+    z-index: 10;
+}
+
+#letter.show {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+.letter-cover {
+    position: relative;
+    background:
+        radial-gradient(circle at 50% 20%, rgba(120, 255, 220, 0.25), transparent 35%),
+        linear-gradient(145deg, #128866, #07523d 55%, #04382b);
+    border: 2px solid rgba(150, 255, 225, 0.65);
+    border-radius: 16px;
+    padding: 55px 25px;
+    text-align: center;
+
+    box-shadow:
+        0 0 25px rgba(60, 255, 200, 0.25),
+        0 0 70px rgba(20, 150, 110, 0.2),
+        0 25px 60px rgba(0, 0, 0, 0.7);
+
+    overflow: hidden;
+      transform-origin: center;
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s ease;
+}
+
+.letter-cover h2 {
+    font-size: 30px;
+    font-weight: normal;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 35px;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.8),
+        0 0 18px rgba(120, 255, 210, 0.6),
+        0 0 35px rgba(120, 255, 210, 0.25);
+
+    animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% {
+        opacity: 0.85;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.03);
+    }
+}
+
+.letter-cover button {
+    padding: 13px 30px;
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.95);
+    color: #07563f;
+
+    font-family: Georgia, serif;
+    font-size: 17px;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 12px rgba(255, 255, 255, 0.35);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.letter-cover button:active {
+    transform: scale(0.94);
+
+    box-shadow:
+        0 0 22px rgba(255, 255, 255, 0.7);
+}
+
+.letter-inside {
+    display: none;
+}
+/* =========================
+   CARTA ABIERTA
+========================= */
+
+.letter-inside {
+    display: none;
+transform: scale(0.94) translateY(15px);
+transition:
+    opacity 1.2s ease,
+    transform 1.2s ease,
+    visibility 0s linear 1.2s;
+
+    background:
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,0.7), transparent 30%),
+        linear-gradient(135deg, #fffaf0, #f1e4c8);
+
+    color: #26352e;
+
+    padding: 35px 28px;
+
+    border-radius: 10px;
+
+    height: 70vh;
+    max-height: 70vh;
+
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.65),
+        inset 0 0 25px rgba(120, 90, 40, 0.08);
+
+    border: 1px solid rgba(120, 100, 60, 0.3);
+
+    text-align: left;
+
+    line-height: 1.8;
+}
+
+#letter.open .letter-cover {
+    opacity: 0;
+    transform: scale(0.92) translateY(-8px);
+    pointer-events: none;
+
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s ease;
+}
+
+#letter.open .letter-inside {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1) translateY(0);
+
+    transition:
+        opacity 1.2s ease 0.3s,
+        transform 1.2s ease 0.3s;
+}
+
+@keyframes closeCover {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+}
+
+@keyframes revealLetter {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.letter-inside p {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 17px;
+
+    line-height: 1.85;
+
+    letter-spacing: 0.2px;
+
+    margin: 0;
+
+    text-align: left;
+}
+/* =========================
+   CRISANTEMO BLANCO
+========================= */
+
+#flower {
+    width: 150px;
+    height: 150px;
+    cursor: pointer;
+    user-select: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    filter: drop-shadow(0 0 18px rgba(255,255,255,0.8));
+
+    animation: flowerFloat 3s ease-in-out infinite;
+}
+
+.chrysanthemum {
+    position: relative;
+    width: 115px;
+    height: 115px;
+
+    border-radius: 50%;
+
+    background:
+        repeating-conic-gradient(
+            from 0deg,
+            #ffffff 0deg 3deg,
+            transparent 3deg 7deg
+        );
+
+    filter:
+        drop-shadow(0 0 7px white)
+        drop-shadow(0 0 18px rgba(255,255,255,0.75));
+
+    animation: flowerRotate 18s linear infinite;
+}
+
+/* Centro de la flor */
+
+.chrysanthemum::after {
+    content: "";
+
+    position: absolute;
+
+    width: 28px;
+    height: 28px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #fffdf0 0%,
+            #f4df91 45%,
+            #c7a84c 100%
+        );
+
+    box-shadow:
+        0 0 6px rgba(255, 240, 170, 0.9),
+        0 0 14px rgba(255, 220, 100, 0.45);
+
+    z-index: 3;
+}
+
+/* Segunda capa de pétalos */
+
+.chrysanthemum span {
+    position: absolute;
+
+    width: 88px;
+    height: 88px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        repeating-conic-gradient(
+            from 5deg,
+            #ffffff 0deg 2deg,
+            transparent 2deg 6deg
+        );
+
+    filter:
+        drop-shadow(0 0 5px white);
+}
+
+@keyframes flowerFloat {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(-12px);
+    }
+}
+
+@keyframes flowerRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+/* =========================
+   VIAJE POR EL ESPACIO
+========================= */
+
+.star {
+    transition: transform 3s ease-in, opacity 3s ease-in;
+}
+
+/* Cuando comienza el viaje */
+#space.zoom .star {
+    transform: scale(18);
+    opacity: 0;
+}
+/* =========================
+   GALAXIAS
+========================= */
+
+#space::before {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 180px;
+
+    top: 20%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) rotate(-20deg);
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(180, 150, 255, 0.22) 0%,
+            rgba(100, 80, 200, 0.12) 35%,
+            transparent 70%
+        );
+
+    filter: blur(18px);
+
+    opacity: 0.7;
+
+    pointer-events: none;
+}
+/* =========================
+   MOVIMIENTO DE PLANETAS
+========================= */
+
+.planet.one {
+    animation: planetFloat1 8s ease-in-out infinite;
+}
+
+.planet.two {
+    animation: planetFloat2 11s ease-in-out infinite;     box-shadow:
+        0 0 35px rgba(80, 100, 255, 0.5);
+}
+.planet.two::after {
+    content: "";
+    position: absolute;
+
+    width: 150px;
+    height: 35px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) rotate(-18deg);
+
+    border: 3px solid rgba(180, 190, 255, 0.45);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 10px rgba(150, 170, 255, 0.35);
+
+    pointer-events: none;
+}
+
+@keyframes planetFloat1 {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(12px, -10px);
+    }
+}
+
+@keyframes planetFloat2 {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(-15px, 12px);
+    }
+}
+/* =========================
+   VELOCIDAD ESPACIAL
+========================= */
+
+#space.zoom .star {
+    transform: scale(25);
+    opacity: 0;
+    transition:
+        transform 3s cubic-bezier(0.4, 0, 1, 1),
+        opacity 2.5s ease;
+}
+
+/* Pequeñas líneas de velocidad */
+
+#space.zoom::after {
+    content: "";
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 10px;
+    height: 10px;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 -120px 0 1px rgba(255,255,255,0.7),
+        80px -90px 0 1px rgba(255,255,255,0.5),
+        -100px -70px 0 1px rgba(255,255,255,0.6),
+        120px 30px 0 1px rgba(255,255,255,0.5),
+        -130px 50px 0 1px rgba(255,255,255,0.6),
+        60px 120px 0 1px rgba(255,255,255,0.5),
+        -70px 130px 0 1px rgba(255,255,255,0.6);
+
+    animation: spaceRush 1s linear infinite;
+
+    pointer-events: none;
+}
+
+@keyframes spaceRush {
+    from {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.2;
+    }
+
+    to {
+        transform: translate(-50%, -50%) scale(18);
+        opacity: 0;
+    }
+}
+/* =========================
+   ADORNOS DE LA CARTA
+========================= */
+
+.letter-inside {
+    position: relative;
+}
+
+.avatar-decor {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.top-left {
+    top: 12px;
+    left: 12px;
+}
+
+.top-right {
+    top: 12px;
+    right: 12px;
+}
+
+.bottom-left {
+    bottom: 12px;
+    left: 12px;
+}
+
+.bottom-right {
+    bottom: 12px;
+    right: 12px;
+}
+/* =========================
+   BRILLO DE LOS ADORNOS
+========================= */
+
+.avatar-decor {
+    text-shadow:
+        0 0 6px rgba(120, 255, 210, 0.7),
+        0 0 14px rgba(120, 255, 210, 0.35);
+
+    animation: decorFloat 4s ease-in-out infinite;
+}
+
+.top-right,
+.bottom-left {
+    animation-delay: 1s;
+}
+
+.bottom-right {
+    animation-delay: 2s;
+}
+
+@keyframes decorFloat {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.65;
+    }
+
+    50% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+}
+/* =========================
+   FIRMA
+========================= */
+
+.letter-signature {
+    margin-top: 30px;
+    text-align: right;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-style: italic;
+
+    color: #176b52;
+
+    opacity: 0.85;
+}
+/* =========================
+   PARTÍCULAS DE LA FLOR
+========================= */
+
+.flower-particle {
+    position: fixed;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 6px white,
+        0 0 14px rgba(150, 255, 230, 0.8);
+
+    pointer-events: none;
+
+    z-index: 100;
+
+    animation: flowerParticle 1.2s ease-out forwards;
+}
+
+@keyframes flowerParticle {
+
+    from {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform:
+            translate(var(--x), var(--y))
+            scale(0);
+
+        opacity: 0;
+    }
+}
+/* =========================
+   AJUSTE PARA CELULAR
+========================= */
+
+@media (max-width: 600px) {
+
+    #letter {
+        width: 88%;
+        max-width: 380px;
+    }
+
+    .letter-cover {
+        padding: 45px 20px;
+    }
+
+    .letter-cover h2 {
+        font-size: 27px;
+    }
+
+    .letter-inside {
+        height: 68vh;
+        max-height: 68vh;
+        padding: 30px 22px;
+    }
+
+    .letter-inside p {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .avatar-decor {
+        font-size: 17px;
+    }
+}
+/* =========================
+   HALO DEL CRISANTEMO
+========================= */
+
+#flower {
+    position: relative;
+}
+
+#flower::before {
+    content: "";
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(170, 220, 255, 0.12) 35%,
+        transparent 70%
+    );
+
+    filter: blur(8px);
+
+    animation: flowerHalo 3s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+@keyframes flowerHalo {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.15);
+        opacity: 1;
+    }
+}
+/* =========================
+   TÍTULO DE LA CARTA
+========================= */
+
+.letter-heading {
+    text-align: center;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-style: italic;
+
+    color: #176b52;
+
+    margin-bottom: 10px;
+
+    text-shadow:
+        0 0 5px rgba(80, 150, 120, 0.25);
+}
+
+.letter-line {
+    text-align: center;
+
+    color: #176b52;
+
+    font-size: 14px;
+
+    opacity: 0.6;
+
+    margin-bottom: 25px;
+
+    letter-spacing: 2px;
+}
+/* =========================
+   CIERRE DE LA CARTA
+========================= */
+
+.letter-signature {
+    margin-top: 38px;
+    padding-top: 18px;
+
+    border-top: 1px solid rgba(23, 107, 82, 0.25);
+
+    text-align: right;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-style: italic;
+
+    color: #176b52;
+
+    opacity: 0.9;
+}
+/* =========================
+   DESTELLOS DEL CRISANTEMO
+========================= */
+
+#flower::after {
+    content: "✦   ✧   ✦   ✧";
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 230px;
+
+    transform: translate(-50%, -50%);
+
+    text-align: center;
+
+    color: rgba(255, 255, 255, 0.8);
+
+    font-size: 13px;
+    letter-spacing: 8px;
+
+    pointer-events: none;
+
+    animation: flowerSparkles 3s ease-in-out infinite;
+}
+
+@keyframes flowerSparkles {
+    0%, 100% {
+        opacity: 0.25;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: translate(-50%, -50%) scale(1.08);
+    }
+}
+/* Los destellos desaparecen durante el viaje */
+
+#space.zoom #flower::after {
+    animation: sparkleDisappear 0.8s ease forwards;
+}
+
+@keyframes sparkleDisappear {
+    from {
+        opacity: 0.9;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2);
+    }
+}
+/* =========================
+   BOTÓN AL ABRIR LA CARTA
+========================= */
+
+#letter.open .letter-cover button {
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
